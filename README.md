@@ -5,6 +5,7 @@ Personal stock portfolio tracking web application with near-real-time price feed
 - **Intern / Author:** Sushma Francina
 - **Milestone:** Week 1 — Kick-off, Project Plan & Data Pack Audit
 - **GitHub Repository:** https://github.com/Sushma-francina/cynaris-internship-Sushma
+- **Week 1 Plan (PDF):** `./docs/week1-milestone.pdf` *(update path once uploaded)*
 - **Week 1 Walkthrough Video:** `[Add Loom / YouTube Unlisted / Google Drive link here]`
 
 ---
@@ -22,27 +23,31 @@ Personal stock portfolio tracking web application with near-real-time price feed
 
 | # | Acceptance Criterion | Target Week | Evidence of Completion | Data Pack Support |
 |---|---|---|---|---|
-| 1 | Real-time price updates via WebSocket or polling | **Week 4** | Screen recording + logs showing prices and timestamps updating across polling/WebSocket cycles | Not supported |
-| 2 | P&L calculation matches manual verification | **Week 5** | Unit test report + spreadsheet comparing app P&L calculations against manual formulas | Partially supported |
-| 3 | Allocation pie chart updates live | **Week 6** | Demo video/screenshots showing pie chart recalculating as holdings or prices change | Partially supported |
-| 4 | Stock screener filters by 3 metrics | **Week 7** | API test results + UI screenshot filtering stocks across the 3 confirmed metrics | Supported (with mismatch) |
-| 5 | Daily email via cron + Nodemailer | **Week 8** | Screenshot of received summary email + successful cron job execution logs | Partially supported |
-| 6 | Deployed with Redis for price cache | **Week 8** *(integrated Week 4)* | Live deployed URL + Redis cache hit/miss logs and TTL verification screenshot | Not supported |
+| 1 | Real-time price updates via WebSocket or polling | **Week 5** | Screen recording + logs showing prices and timestamps updating across polling/WebSocket cycles | Not supported |
+| 2 | P&L calculation matches manual verification | **Week 7** | Unit test report + spreadsheet comparing app P&L calculations against manual formulas | Partially supported |
+| 3 | Allocation pie chart updates live | **Week 9** | Demo video/screenshots showing pie chart recalculating as holdings or prices change | Partially supported |
+| 4 | Stock screener filters by 3 metrics | **Week 10** | API test results + UI screenshot filtering stocks across the 3 confirmed metrics | Supported (with mismatch) |
+| 5 | Daily email via cron + Nodemailer | **Week 11** | Screenshot of received summary email + successful cron job execution logs | Partially supported |
+| 6 | Deployed with Redis for price cache | **Week 12** *(wired Week 6)* | Live deployed URL + Redis cache hit/miss logs and TTL verification screenshot | Not supported |
 
 ---
 
-## Week-by-Week Schedule (Weeks 1–8)
+## Week-by-Week Schedule (12 Weeks / 3 Months — Implementation Starts Week 3)
 
 | Week | Phase / Focus | Planned Deliverables | Criteria Milestone | Learning / Prep |
 |---|---|---|---|---|
 | **Week 1** | Kick-off & Discovery | Brief breakdown, 1-page plan, data pack audit, gap analysis, client questions, GitHub repo, `README.md`, walkthrough video | Planning baseline | Git/GitHub workflow, reading API specs & SQL schemas |
-| **Week 2** | Design & Data Cleanup | Clean API contract (auth, Purpose column, examples, security rules), hardened DB schema, synced seed data, stack decision | Foundation | Relational constraints, indexes, ERD, REST security basics |
-| **Week 3** | Auth & Holdings CRUD | `/api/v1` backend skeleton, auth endpoints (register/login + bearer tokens), RFC 7807 error format, Holdings CRUD | Foundation | JWT auth, password hashing, input validation |
-| **Week 4** | Live Prices & Redis Cache | External stock API integration, polling/WebSocket price feed, local Redis caching with TTL, rate-limit handling | **Criterion 1** *(+ Redis integration)* | WebSockets vs polling, Redis caching & TTL |
-| **Week 5** | P&L Engine & Verification | `GET /portfolio/summary`, exact P&L formula implementation, unit tests & manual spreadsheet reconciliation | **Criterion 2** | Unit testing (Jest/Vitest/Pytest), financial math rounding |
-| **Week 6** | Dashboard & Live Pie Chart | Frontend portfolio view, holdings UI, live-updating allocation pie chart linked to price feed/summary API | **Criterion 3** | Charting library (e.g., Chart.js/Recharts), state updates |
-| **Week 7** | Stock Screener | `GET /screener` endpoint + UI filters for 3 confirmed metrics (pending client confirmation on `EPS` vs `min_mcap`/`sector`) | **Criterion 4** | Query filtering, pagination, validation, UI filter state |
-| **Week 8** | Daily Email, Prod Deploy & QA | Cron schedule + Nodemailer template, protected job endpoint, cloud deployment with managed Redis, final demo & docs | **Criteria 5 & 6** | `node-cron`, Nodemailer/SMTP, cloud deploy & env secrets |
+| **Week 2** | Design & Client Sign-off | Clean API contract (auth, Purpose column, examples, security rules), finalized DB schema design, stack decision, client confirmations | Pre-build sign-off | ERD design, REST security, API contract docs |
+| **Week 3** | Build Start: Setup & Auth | Initialize `backend/`, `frontend/`, `db/`; `/api/v1` skeleton, register/login + JWT bearer auth, RFC 7807 error format | Build kickoff | Project scaffolding, JWT auth, password hashing |
+| **Week 4** | DB & Holdings CRUD | Hardened SQL migrations (FKs, `UNIQUE`, `CHECK`, indexes, `DECIMAL`), synced seed data, full Holdings CRUD endpoints + tests | Foundation | SQL migrations, constraints, input validation |
+| **Week 5** | Live Price Feeds | External free stock API integration, WebSocket/polling price feed, rate-limit backoff & market-closed fallback | **Criterion 1** | WebSockets vs polling, API rate-limit handling |
+| **Week 6** | Redis Price Caching | Wire local Redis cache for live quotes & fundamentals with TTLs, cache hit/miss logging & fallback on cache miss | Prep for Criterion 6 | Redis fundamentals, caching patterns & TTL |
+| **Week 7** | P&L Engine & Verification | `GET /portfolio/summary`, exact P&L formula implementation, unit tests & manual spreadsheet reconciliation | **Criterion 2** | Unit testing (Jest/Vitest/Pytest), rounding accuracy |
+| **Week 8** | Frontend Dashboard UI | Auth pages, portfolio overview, holdings add/edit/delete UI connected to backend APIs | UI foundation | React/frontend state, API integration |
+| **Week 9** | Live Allocation Pie Chart | Interactive allocation pie chart bound to live price feed & summary API updates, responsive states | **Criterion 3** | Charting library (Chart.js/Recharts), reactive updates |
+| **Week 10** | Stock Screener | `GET /screener` endpoint + UI filters for 3 confirmed metrics (pending confirmation on `EPS` vs `min_mcap`/`sector`) | **Criterion 4** | Query filtering, pagination, validation, UI filters |
+| **Week 11** | Daily Email Automation | `node-cron` schedule + Nodemailer HTML summary template, protected `POST /jobs/daily-email`, execution logs | **Criterion 5** | `node-cron`, Nodemailer/SMTP, job security |
+| **Week 12** | Prod Deploy, QA & Demo | Cloud deployment with managed Redis, env/secret config, end-to-end testing, final docs & showcase video | **Criterion 6** | Cloud deploy (Render/Railway/Vercel + Upstash), QA |
 
 ---
 
@@ -93,13 +98,13 @@ cynaris-internship-Sushma/
 │   ├── week1-milestone.pdf
 │   └── api-notes.md
 ├── backend/         # Week 3+: API, auth, Redis cache, P&L, screener, cron + Nodemailer
-├── frontend/        # Week 6+: Portfolio dashboard, live allocation chart, screener UI
-└── db/              # Week 2+: Hardened SQL schema, migrations, cleaned seed data
+├── frontend/        # Week 8+: Portfolio dashboard, live allocation chart, screener UI
+└── db/              # Week 3–4+: Hardened SQL schema, migrations, cleaned seed data
 ```
 
-## Immediate Next Steps (Week 2)
+## Immediate Next Steps (Week 2 — Pre-Build)
 
 1. Confirm client answers to High-priority questions (#1–#5) or proceed with documented defaults.
 2. Clean up `P223_api_spec.md` (auth endpoints, workflow purposes, examples, security rules).
-3. Harden the SQL schema (constraints, indexes, `DECIMAL` types, explicit foreign keys, missing columns) and reconcile `last_close_inr` against `price_history`.
-4. Finalize tech stack and initialize `backend/`, `frontend/`, and `db/` folders in this repository.
+3. Finalize the hardened SQL schema design (constraints, indexes, `DECIMAL` types, explicit foreign keys, missing columns) and reconciliation plan for `last_close_inr` vs `price_history`.
+4. Lock the tech stack so implementation can start cleanly in **Week 3**.

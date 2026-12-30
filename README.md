@@ -5,7 +5,6 @@ Personal stock portfolio tracking web application with near-real-time price feed
 - **Intern / Author:** Sushma Francina
 - **Milestone:** Week 1 — Kick-off, Project Plan & Data Pack Audit
 - **GitHub Repository:** https://github.com/Sushma-francina/cynaris-internship-Sushma
-- **Week 1 Plan (PDF):** `./docs/week1-milestone.pdf` *(update path once uploaded)*
 - **Week 1 Walkthrough Video:** `[Add Loom / YouTube Unlisted / Google Drive link here]`
 
 ---
